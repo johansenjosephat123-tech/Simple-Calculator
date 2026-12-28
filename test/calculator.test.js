@@ -10,6 +10,11 @@ test('calculates the four basic operations', () => {
   assert.equal(calculate(8, '/', 4), 2);
 });
 
+test('calculates modulo remainder', () => {
+  assert.equal(calculate(10, '%', 3), 1);
+  assert.throws(() => calculate(10, '%', 0), /remainder.*zero/);
+});
+
 test('rejects invalid numbers, unsupported operators, and division by zero', () => {
   assert.throws(() => calculate(Number.NaN, '+', 1), TypeError);
   assert.throws(() => calculate(1, '^', 2), /Unsupported operator/);

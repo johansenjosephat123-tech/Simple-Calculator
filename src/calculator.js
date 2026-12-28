@@ -15,6 +15,11 @@ function calculate(left, operator, right) {
         throw new RangeError('Cannot divide by zero.');
       }
       return left / right;
+    case '%':
+      if (right === 0) {
+        throw new RangeError('Cannot calculate remainder with zero.');
+      }
+      return left % right;
     default:
       throw new RangeError(`Unsupported operator: ${operator}`);
   }
