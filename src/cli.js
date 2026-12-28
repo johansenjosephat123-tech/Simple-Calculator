@@ -17,7 +17,7 @@ async function main() {
 
   try {
     const left = Number(await ask('First number: '));
-    const operator = await ask('Operation (+, -, *, /): ');
+    const operator = await ask('Operation (+, -, *, /, %): ');
     const right = Number(await ask('Second number: '));
     const result = calculate(left, operator.trim(), right);
     console.log(`Result: ${result}`);
